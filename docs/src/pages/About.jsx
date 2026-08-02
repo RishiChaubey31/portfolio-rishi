@@ -1,6 +1,5 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "wouter";
 
 function About() {
   return (
@@ -16,9 +15,9 @@ function About() {
         {/* Floating Animated Heading */}
         <motion.h2
           className="relative text-4xl sm:text-5xl md:text-6xl font-bold font-[Orbitron]
-          bg-clip-text text-transparent 
+          bg-clip-text text-transparent
           bg-gradient-to-r from-purple-400 via-blue-500 to-indigo-400
-          hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400 
+          hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400
           transition-all duration-700 cursor-default select-none"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -62,9 +61,9 @@ function About() {
           ].map((skill, index) => (
             <motion.span
               key={skill}
-              className=" bg-gradient-to-r from-blue-900 via-purple-800 to-pink-700 
+              className=" bg-gradient-to-r from-blue-900 via-purple-800 to-pink-700
               hover:from-pink-700 hover:via-purple-800 hover:to-blue-900
-              text-white text-xs sm:text-sm 
+              text-white text-xs sm:text-sm
               transition-all duration-300
               hover:scale-105
               px-3 py-2 rounded-full font-semibold shadow-lg neon-glow"
@@ -85,13 +84,13 @@ function About() {
           transition={{ delay: 1, duration: 0.5 }}
         >
          <Link
-  to="/contact"
-  className="bg-gradient-to-r from-blue-900 via-purple-800 to-pink-700 
+  href="/contact"
+  className="bg-gradient-to-r from-blue-900 via-purple-800 to-pink-700
   hover:from-pink-700 hover:via-purple-800 hover:to-blue-900
-  text-white px-5 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold text-sm sm:text-lg 
+  text-white px-5 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold text-sm sm:text-lg
   shadow-lg transition-transform transform hover:scale-110 neon-glow"
 >
-  Let's Connect 🌌
+  Let&apos;s Connect 🌌
 </Link>
 
         </motion.div>

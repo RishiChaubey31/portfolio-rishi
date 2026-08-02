@@ -1,10 +1,13 @@
 "use client";
-import React, { useId } from "react";
-import { useEffect, useState } from "react";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { useId } from "react";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { cn } from "../lib/utils";
 import { motion, useAnimation } from "framer-motion";
+
+const initializeParticles = async (engine) => {
+  await loadSlim(engine);
+};
 
 export const SparklesCore = (props) => {
   const {
@@ -18,14 +21,6 @@ export const SparklesCore = (props) => {
     particleDensity,
     children,
   } = props;
-  const [init, setInit] = useState(false);
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
   const controls = useAnimation();
 
   const particlesLoaded = async (container) => {
@@ -41,15 +36,15 @@ export const SparklesCore = (props) => {
 
   const generatedId = useId();
   return (
-    <div className="relative w-full h-full">
+    <ParticlesProvider init={initializeParticles}>
+      <div className="relative w-full h-full">
       {/* Fixed background particles */}
-      <motion.div 
-        animate={controls} 
+      <motion.div
+        animate={controls}
         className={cn("opacity-0 fixed inset-0", className)}
         style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: -1 }}
       >
-        {init && (
-          <Particles
+        <Particles
             id={id || generatedId}
             className={cn("h-full w-full")}
             particlesLoaded={particlesLoaded}
@@ -423,13 +418,13 @@ export const SparklesCore = (props) => {
               detectRetina: true,
             }}
           />
-        )}
       </motion.div>
-      
+
       {/* Content container with higher z-index */}
       <div className="relative z-10">
         {children}
       </div>
-    </div>
+      </div>
+    </ParticlesProvider>
   );
 };
