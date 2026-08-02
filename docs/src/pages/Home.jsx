@@ -1,23 +1,9 @@
-import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "wouter";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import XIcon from "@mui/icons-material/X";
 const Home = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      requestAnimationFrame(() => {
-        setMousePosition({ x: e.clientX, y: e.clientY });
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   return (
     <div className="Home relative min-h-screen w-screen overflow-hidden flex items-center justify-center px-4">
       {/* Rings Animation */}
@@ -51,9 +37,9 @@ const Home = () => {
         {/* Title */}
         <h1
           className="relative text-6xl md:text-9xl font-bold font-[Orbitron]
-          bg-clip-text text-transparent 
+          bg-clip-text text-transparent
           bg-gradient-to-r from-purple-400 via-blue-500 to-indigo-400
-          hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400 
+          hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400
           transition-all duration-700 cursor-default select-none"
         >
           Namaste
@@ -79,15 +65,15 @@ const Home = () => {
           transition={{ delay: 1.5, duration: 1 }}
         >
           <button
-            className="px-6 py-3 md:px-8 md:py-4 rounded-full 
-            bg-gradient-to-r from-purple-500 to-blue-500 
+            className="px-6 py-3 md:px-8 md:py-4 rounded-full
+            bg-gradient-to-r from-purple-500 to-blue-500
             hover:from-blue-500 hover:to-purple-500
             text-white font-medium
             transition-all duration-300
             hover:scale-105
             group relative overflow-hidden"
           >
-            <Link to="/about" className="relative z-10 text-sm md:text-base">
+            <Link href="/about" className="relative z-10 text-sm md:text-base">
               Explore my Cosmic Portfolio
             </Link>
             <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -104,7 +90,7 @@ const Home = () => {
           <LinkedInIcon className=" mt-4 text-white ml-4 mr-4" />
         </a>
         <a href="https://x.com/cenation_rishi" target="_blank" rel="noopener noreferrer">
-          
+
           <XIcon className=" mt-4 text-white" />
         </a>
       </motion.div>

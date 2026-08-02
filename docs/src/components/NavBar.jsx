@@ -1,7 +1,7 @@
 "use client";
 
 import  { useState } from "react";
-import { Link } from "react-router-dom"; // Import Link
+import { Link } from "wouter";
 import { Menu, X } from "lucide-react";
 import { HoverBorderGradient } from "./hover-border-gradient";
 
@@ -27,7 +27,7 @@ function NavBar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-4 text-lg font-semibold">
             {navLinks.map(({ name, path }) => (
-              <Link key={name} to={path}>
+              <Link key={name} href={path}>
                 <HoverBorderGradient
                   onClick={() => setActiveNav(name)}
                   containerClassName={`transition-colors duration-300 ${
@@ -56,7 +56,7 @@ function NavBar() {
         {isMobileMenuOpen && (
           <div className="md:hidden fixed left-1/2 -translate-x-1/2 top-16 w-[90%] max-w-md bg-black/90 py-4 px-4 space-y-3 text-center rounded-lg">
             {navLinks.map(({ name, path }) => (
-              <Link key={name} to={path} onClick={() => setIsMobileMenuOpen(false)}>
+              <Link key={name} href={path} onClick={() => setIsMobileMenuOpen(false)}>
                 <HoverBorderGradient
                   onClick={() => setActiveNav(name)}
                   containerClassName="w-full"

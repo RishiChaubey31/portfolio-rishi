@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 function Blogs() {
   const [blogs, setBlogs] = useState([]);
@@ -16,7 +16,7 @@ function Blogs() {
       })
       .catch((error) => console.error("Error fetching Medium blogs:", error));
   }, []);
-  
+
 
   return (
     <div className="w-full flex flex-col items-center py-12 bg-black min-h-screen">
@@ -25,7 +25,7 @@ function Blogs() {
         className="relative text-6xl md:text-6xl font-bold font-[Orbitron]
           text-transparent bg-clip-text
           bg-gradient-to-r from-blue-400 via-purple-500 to-indigo-400
-          hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400 
+          hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400
           transition-all duration-700 cursor-default select-none mt-8 "
       >
         Blogs

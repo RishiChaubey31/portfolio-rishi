@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import "./App.css";
 import NavBar from "./components/NavBar";
 import { SparklesCore } from "./components/Sparkles";
-import { Route, Routes } from "react-router-dom";
+import { Route, Switch } from "wouter";
 import About from "./pages/About";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
@@ -113,15 +113,15 @@ function App() {
 
         <NavBar />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/blog" element={<Blogs />} />
-        </Routes>
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/about" component={About} />
+          <Route path="/projects" component={Projects} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/experience" component={Experience} />
+          <Route path="/resume" component={Resume} />
+          <Route path="/blog" component={Blogs} />
+        </Switch>
       </div>
     </SparklesCore>
   );

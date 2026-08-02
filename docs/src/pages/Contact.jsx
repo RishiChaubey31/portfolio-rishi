@@ -1,24 +1,25 @@
-import React, { useState } from 'react';
-import { Github, Linkedin, Instagram, Mail, Send, MessageSquare, ExternalLink, ArrowRight, Twitter } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, ExternalLink, ArrowRight } from 'lucide-react';
+import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandX } from '@tabler/icons-react';
 
 const ContactSection = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const socialLinks = [
-    { name: 'LinkedIn', icon: <Linkedin />, url: 'https://www.linkedin.com/in/rishichaubey3105', color: 'hover:text-blue-500' },
-    { name: 'GitHub', icon: <Github />, url: 'https://github.com/RishiChaubey31', color: 'hover:text-purple-400' },
-    { name: 'X', icon: <Twitter />, url: 'https://x.com/cenation_rishi', color: 'hover:text-blue-400' },
+    { name: 'LinkedIn', icon: <IconBrandLinkedin />, url: 'https://www.linkedin.com/in/rishichaubey3105', color: 'hover:text-blue-500' },
+    { name: 'GitHub', icon: <IconBrandGithub />, url: 'https://github.com/RishiChaubey31', color: 'hover:text-purple-400' },
+    { name: 'X', icon: <IconBrandX />, url: 'https://x.com/cenation_rishi', color: 'hover:text-blue-400' },
     { name: 'LeetCode', icon: <ExternalLink />, url: 'https://leetcode.com/u/rishi_chaubey/', color: 'hover:text-yellow-500' },
     { name: 'Reddit', icon: <ExternalLink />, url: 'https://www.reddit.com/user/cenation_rishi/', color: 'hover:text-orange-500' },
-    { name: 'Instagram', icon: <Instagram />, url: 'https://www.instagram.com/cenation_rishi/', color: 'hover:text-pink-500' },
+    { name: 'Instagram', icon: <IconBrandInstagram />, url: 'https://www.instagram.com/cenation_rishi/', color: 'hover:text-pink-500' },
     { name: 'Peerlist', icon: <ExternalLink />, url: 'https://peerlist.io/rishi31', color: 'hover:text-green-500'}
   ];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    
+
     try {
       const response = await fetch("https://formspree.io/f/xbljyzdy", {
         method: "POST",
@@ -32,10 +33,10 @@ const ContactSection = () => {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     }
-    
+
     setSubmitting(false);
     setTimeout(() => setSubmitStatus(null), 3000);
   };
@@ -48,10 +49,10 @@ const ContactSection = () => {
           <div className="w-full md:w-1/2 space-y-8 mt-32">
             <div className="space-y-4">
               <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-                Let's Create Something Amazing Together
+                Let&apos;s Create Something Amazing Together
               </h2>
               <p className="text-slate-400 text-lg">
-                Have a project in mind? Let's discuss how we can collaborate to bring your ideas to life.
+                Have a project in mind? Let&apos;s discuss how we can collaborate to bring your ideas to life.
               </p>
             </div>
 
@@ -147,7 +148,7 @@ const ContactSection = () => {
                     Message sent successfully!
                   </div>
                 )}
-                
+
                 {submitStatus === 'error' && (
                   <div className="text-red-400 text-sm text-center mt-4">
                     Failed to send message. Please try again.

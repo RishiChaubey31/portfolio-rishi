@@ -1,8 +1,14 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { IconBrandGithub } from '@tabler/icons-react';
 
-const ProjectCard = ({ 
+const stars = Array.from({ length: 20 }, (_, index) => ({
+  top: `${(index * 47) % 100}%`,
+  left: `${(index * 73) % 100}%`,
+  animationDelay: `${(index % 5) * 0.4}s`,
+}));
+
+const ProjectCard = ({
   title = "Project Title",
   description = "A fascinating project that explores the depths of technology and innovation.",
   tags = ["React", "Node.js", "TypeScript"],
@@ -12,10 +18,10 @@ const ProjectCard = ({
   index = 0
 }) => {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ 
+      transition={{
         duration: 0.5,
         delay: index * 0.1, // Stagger effect
         ease: [0.43, 0.13, 0.23, 0.96] // Custom easing
@@ -23,17 +29,17 @@ const ProjectCard = ({
       className="group relative w-full max-w-xs bg-transparent from-slate-900 to-slate-800 text-white overflow-hidden rounded-lg transform transition-all duration-500 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/20"
       whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(128, 0, 128, 0.3)" }}
     >
-        
+
       <div className="absolute inset-0 opacity-20 bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 " />
       <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+        {stars.map((star, index) => (
           <div
-            key={i}
+            key={index}
             className="absolute w-1 h-1 bg-white rounded-full animate-twinkle"
             style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
+              top: star.top,
+              left: star.left,
+              animationDelay: star.animationDelay,
               animationDuration: "1.5s"
             }}
           />
@@ -66,7 +72,7 @@ const ProjectCard = ({
         </div>
         <div className="flex gap-3 pt-1">
           <a href={githubUrl} className="flex items-center gap-1 text-xs text-slate-300 hover:text-purple-400 transition-colors">
-            <Github size={14} />
+            <IconBrandGithub size={14} />
             <span>Code</span>
           </a>
           <a href={liveUrl} className="flex items-center gap-1 text-xs text-slate-300 hover:text-purple-400 transition-colors">
@@ -90,7 +96,7 @@ const ExampleUsage = () => {
   ];
 
   return (
-    <motion.div 
+    <motion.div
       className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4"
     >
       {projects.map((project, index) => (
@@ -102,7 +108,7 @@ const ExampleUsage = () => {
 
 export default ExampleUsage;
 
-<style jsx>{`
+<style>{`
   @keyframes twinkle {
     0% { opacity: 0.2; transform: scale(1); }
     50% { opacity: 1; transform: scale(1.2); }

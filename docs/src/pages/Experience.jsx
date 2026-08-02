@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
+import { IconBrandGithub } from "@tabler/icons-react";
 
 const Experience = () => {
   const contributions = [
@@ -66,9 +66,9 @@ const Experience = () => {
       <div className="text-center w-full py-12">
         <h1
           className="relative text-6xl md:text-6xl font-bold font-[Orbitron]
-            bg-clip-text text-transparent 
+            bg-clip-text text-transparent
             bg-gradient-to-r from-purple-400 via-blue-500 to-indigo-400
-            hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400 
+            hover:from-indigo-400 hover:via-blue-500 hover:to-purple-400
             transition-all duration-700 cursor-default select-none"
         >
           Experience
@@ -123,7 +123,7 @@ const Experience = () => {
                 href={item.githubUrl}
                 className="flex items-center text-sm text-purple-400 mt-3 hover:text-purple-300 transition-colors"
               >
-                <Github size={16} className="mr-1" /> View Contribution
+                <IconBrandGithub size={16} className="mr-1" /> View Contribution
               </a>
             </motion.div>
           ))}

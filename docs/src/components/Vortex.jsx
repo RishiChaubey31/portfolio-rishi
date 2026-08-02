@@ -1,5 +1,5 @@
 import { cn } from "../lib/utils";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { createNoise3D } from "simplex-noise";
 import { motion } from "framer-motion";
 
@@ -28,9 +28,7 @@ export const Vortex = (props) => {
   let particleProps = new Float32Array(particlePropsLength);
   let center = [0, 0];
 
-  const HALF_PI = 0.5 * Math.PI;
   const TAU = 2 * Math.PI;
-  const TO_RAD = Math.PI / 180;
   const rand = n => n * Math.random();
   const randRange = n => n - rand(2 * n);
   const fadeInOut = (t, m) => {
@@ -46,7 +44,7 @@ export const Vortex = (props) => {
       const ctx = canvas.getContext("2d");
 
       if (ctx) {
-        resize(canvas, ctx);
+        resize(canvas);
         initParticles();
         draw(canvas, ctx);
       }
@@ -159,7 +157,7 @@ export const Vortex = (props) => {
     return x > canvas.width || x < 0 || y > canvas.height || y < 0;
   };
 
-  const resize = (canvas, ctx) => {
+  const resize = (canvas) => {
     const { innerWidth, innerHeight } = window;
 
     canvas.width = innerWidth;
@@ -196,7 +194,7 @@ export const Vortex = (props) => {
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext("2d");
       if (canvas && ctx) {
-        resize(canvas, ctx);
+        resize(canvas);
       }
     });
   }, []);
